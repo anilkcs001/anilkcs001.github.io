@@ -1,434 +1,466 @@
 [
-    {
-        "slug":  "2026-10-15-amount-in-words-rdlc-report",
-        "title":  "Amount in words in RDLC reports (Lakh and Crore, any currency)",
-        "date":  "2026-10-15",
-        "type":  "solution",
-        "tags":  [
-                     "RDLC",
-                     "Reports",
-                     "Amount in Words",
-                     "India"
-                 ],
-        "summary":  "Paste one block of VB code into your RDLC report and print any amount in words, in lakhs and crores, for INR and 15 other currencies.",
-        "readingTime":  6
-    },
-    {
-        "slug":  "2026-10-16-commit-every-100-records",
-        "title":  "Commit every 100 records in AL with mod",
-        "date":  "2026-10-16",
-        "type":  "snippet",
-        "tags":  [
-                     "AL",
-                     "Performance",
-                     "Business Central"
-                 ],
-        "summary":  "A tiny pattern for long-running batch jobs so one failure doesn\u0027t roll back hours of work.",
-        "readingTime":  1
-    },
-    {
-        "slug":  "2026-10-17-exit-vs-currreport-skip",
-        "title":  "Why `exit` doesn\u0027t skip a record in a report",
-        "date":  "2026-10-17",
-        "type":  "issue",
-        "tags":  [
-                     "AL",
-                     "Reports"
-                 ],
-        "summary":  "Calling exit in OnAfterGetRecord leaves the trigger but the row is still printed. Use CurrReport.Skip().",
-        "readingTime":  1
-    },
-    {
-        "slug":  "2026-10-18-permission-set-for-every-extension",
-        "title":  "Ship a PermissionSet object with every extension",
-        "date":  "2026-10-18",
-        "type":  "solution",
-        "tags":  [
-                     "AL",
-                     "Permissions",
-                     "PTE"
-                 ],
-        "summary":  "A complete starter permission set so users can be assigned access the moment your extension is installed.",
-        "readingTime":  1
-    },
-    {
-        "slug":  "2026-10-19-n-plus-1-query-in-al",
-        "title":  "N+1 queries in AL: why a simple loop makes Business Central slow, and how to fix it",
-        "date":  "2026-10-19",
-        "type":  "issue",
-        "tags":  [
-                     "AL",
-                     "Performance",
-                     "N+1 Query",
-                     "Reports",
-                     "Business Central"
-                 ],
-        "summary":  "A loop that looks harmless can send thousands of extra SQL statements. Learn to spot the N+1 pattern in AL, measure it, and fix it four ways.",
-        "readingTime":  8
-    },
-    {
-        "slug":  "2026-10-19-isolated-storage-secrets-masked",
-        "title":  "Stop storing API keys in a Business Central field: use Isolated Storage and a masked field",
-        "date":  "2026-10-19",
-        "type":  "solution",
-        "tags":  [
-                     "AL",
-                     "Security",
-                     "Isolated Storage",
-                     "SecretText",
-                     "Business Central"
-                 ],
-        "summary":  "Keep API keys and passwords out of your setup table. Store them encrypted in Isolated Storage, show them masked on the page, and read them back as SecretText.",
-        "readingTime":  7
-    },
-    {
-        "slug":  "2026-10-19-json-viewer-colour-html-page",
-        "title":  "Show request and response JSON in colour on a Business Central page (WebPageViewer)",
-        "date":  "2026-10-19",
-        "type":  "solution",
-        "tags":  [
-                     "AL",
-                     "JSON",
-                     "WebPageViewer",
-                     "Integration",
-                     "Business Central"
-                 ],
-        "summary":  "Build a log page that shows the request and response JSON side by side, indented and colour-coded like a code editor, using the built-in WebPageViewer and a small recursive procedure.",
-        "readingTime":  11
-    },
-    {
-        "slug":  "2026-10-20-singleinstance-vs-bindsubscription",
-        "title":  "SingleInstance vs BindSubscription: run an event subscriber only when you want it",
-        "date":  "2026-10-20",
-        "type":  "concept",
-        "tags":  [
-                     "AL",
-                     "Events",
-                     "BindSubscription",
-                     "SingleInstance",
-                     "Business Central"
-                 ],
-        "summary":  "Need a subscriber to run only during your own process, not every time a user works? See why a SingleInstance flag is risky, and how BindSubscription solves it cleanly.",
-        "readingTime":  6
-    },
-    {
-        "slug":  "2026-10-20-encryption-basics-hashing-aes-rsa",
-        "title":  "Encryption explained like a story: hashing, AES, RSA, keys, IV and chaining (Part 1)",
-        "date":  "2026-10-21",
-        "type":  "concept",
-        "tags":  [
-                     "Security",
-                     "Encryption",
-                     "Hashing",
-                     "AES",
-                     "RSA"
-                 ],
-        "summary":  "No coding knowledge needed. Locked boxes, fingerprints, padlocks and suitcases explain hashing, AES, RSA, public and private keys, IV and chaining in plain words.",
-        "readingTime":  9
-    },
-    {
-        "slug":  "2026-10-22-merge-pdfs-in-business-central-pure-al",
-        "title":  "Merge PDFs in Business Central with pure AL (no ControlAddIn, no Azure), and one problem I need your help with",
-        "date":  "2026-10-22",
-        "type":  "solution",
-        "tags":  [
-                     "AL",
-                     "PDF",
-                     "Reports",
-                     "OnPreRendering",
-                     "Business Central"
-                 ],
-        "summary":  "Upload any number of PDFs on a page and download them as one merged file, using only AL and the report OnPreRendering trigger. It works, but the result starts with one blank page. What I tried, and a request for your ideas.",
-        "readingTime":  11
-    },
-    {
-        "slug":  "2026-10-23-cbc-and-iv-questions-answered",
-        "title":  "How CBC and the IV really work: 10 questions everyone asks, answered with one real example",
-        "date":  "2026-10-23",
-        "type":  "concept",
-        "tags":  [
-                     "Security",
-                     "Encryption",
-                     "AES",
-                     "CBC",
-                     "IV"
-                 ],
-        "summary":  "Why is the message cut into pieces? Doesn\u0027t mixing 16 + 16 bytes give 32? Where does the IV go, and how does the receiver decrypt? One real AES example, followed step by step.",
-        "readingTime":  8
-    },
-    {
-        "slug":  "2026-10-24-http-requests-in-al-httpclient-headers",
-        "title":  "Calling an API from AL: what I wish someone had told me about HttpClient and headers",
-        "date":  "2026-10-24",
-        "type":  "concept",
-        "tags":  [
-                     "AL",
-                     "API",
-                     "HttpClient",
-                     "Integration",
-                     "Business Central"
-                 ],
-        "summary":  "Request, response, headers, content... When I started with integrations, these words confused me more than the code. Here is how I understand them now, with GET, POST and PATCH examples in AL you can try today.",
-        "readingTime":  9
-    },
-    {
-        "slug": "2026-10-25-json-in-al-object-array-token-value",
-        "title": "JsonObject, JsonArray, JsonToken, JsonValue: how I finally understood JSON in AL",
-        "date": "2026-10-25",
-        "type": "concept",
-        "tags": [
-            "AL",
-            "JSON",
-            "JsonObject",
-            "Integration",
-            "Business Central"
-        ],
-        "summary": "Four JSON types with confusing names. Once I pictured them as a cupboard, boxes and a parcel, reading JSON in AL became easy. Let's read a real order together, step by step, and write one back.",
-        "readingTime": 10
-    },
-    {
-        "slug": "2026-10-26-bc29-table-extension-fields-same-sql-table",
-        "title": "BC 29 changes how table extensions are stored, and why your keys just got more powerful",
-        "date": "2026-10-26",
-        "type": "feature",
-        "tags": [
-            "AL",
-            "Table Extension",
-            "Keys",
-            "Performance",
-            "Business Central"
-        ],
-        "summary": "From Business Central version 29, your table extension fields sit in the same SQL table as the base table. What changed, why it matters for keys, the story of how we got here, and 12 \"Did you know?\" facts on keys, Blobs and SetLoadFields, each explained simply.",
-        "readingTime": 11
-    },
-    {
-        "slug": "2026-10-27-page-background-task-purchase-gst-totals",
-        "title": "Show purchase totals and GST without slowing down the page: Page Background Tasks in AL",
-        "date": "2026-10-27",
-        "type": "solution",
-        "tags": [
-            "AL",
-            "Performance",
-            "Page Background Task",
-            "Purchase",
-            "Business Central"
-        ],
-        "summary": "Users wanted to see line totals and GST on the Purchase Order itself, but calculating them made the page slow. Page Background Tasks let the page open at once and fill the totals a moment later. Here is how it works, step by step.",
-        "readingTime": 9
-    },
-    {
-        "slug": "2026-10-28-journal-out-of-balance-errors-code-api",
-        "title": "\"Document is out of balance\": why journals created by code or APIs fail, and how to find the line that's off",
-        "date": "2026-10-28",
-        "type": "issue",
-        "tags": [
-            "AL",
-            "General Journal",
-            "Posting",
-            "API",
-            "Finance",
-            "Business Central"
-        ],
-        "summary": "Your code or API creates journal lines, and posting stops with \"out of balance by 200\". Here is how Business Central checks the balance, the seven usual causes, a small AL tool that points to the exact document, and how to build journal lines that always balance.",
-        "readingTime": 17
-    },
-    {
-        "slug": "2026-10-29-readisolation-in-al-explained-simply",
-        "title": "ReadIsolation in AL, explained with one simple example",
-        "date": "2026-10-29",
-        "type": "concept",
-        "tags": [
-            "AL",
-            "ReadIsolation",
-            "Locking",
-            "Performance",
-            "Business Central"
-        ],
-        "summary": "Forget the definitions. Let's take one budget line, two users and one moment in time, and replay it once for each ReadIsolation level. By the end you'll know exactly what each level does and when to use it. Part 1 of a short series on locking.",
-        "readingTime": 7
-    },
-    {
-        "slug": "2026-10-30-what-is-a-lock-and-what-locktable-really-locks",
-        "title": "What is a lock, and what does LockTable really lock?",
-        "date": "2026-10-30",
-        "type": "concept",
-        "tags": [
-            "AL",
-            "Locking",
-            "LockTable",
-            "Performance",
-            "Business Central"
-        ],
-        "summary": "Using the same IT budget example as part 1, let's see what a lock is, how long it lives, and why LockTable doesn't lock the whole table the moment you call it. Part 2 of a short series on locking.",
-        "readingTime": 5
-    },
-    {
-        "slug": "2026-10-31-commit-in-al-what-it-really-means",
-        "title": "Commit() in AL: what I wish someone had told me earlier",
-        "date": "2026-10-31",
-        "type": "concept",
-        "tags": [
-            "AL",
-            "Commit",
-            "CommitBehavior",
-            "Transactions",
-            "Business Central"
-        ],
-        "summary": "For a long time I thought Commit() meant \"save\". It doesn't, and that misunderstanding can quietly break your data. Here's what I learned about Commit, the hidden commit in Codeunit.Run, and how CommitBehavior protects your code from other people's commits. Part 3 of a short series on locking.",
-        "readingTime": 8
-    },
-    {
-        "slug": "2026-11-02-no-series-peeknextno-vs-getnextno",
-        "title": "No. Series in AL, simply explained: GetNextNo, PeekNextNo, and how to number a new document",
-        "date": "2026-11-02",
-        "type": "concept",
-        "tags": [
-            "AL",
-            "No. Series",
-            "Business Central",
-            "Basics"
-        ],
-        "summary": "GetNextNo takes a number. PeekNextNo only looks at it. That one difference decides whether your documents get clean numbers or duplicates. Here's how No. Series works, how to give a number to a new record the way Business Central does, when PeekNextNo is the right choice, and when to use the batch version.",
-        "readingTime": 10
-    },
-    {
-        "slug": "2026-11-03-apply-payment-to-invoice-in-al-code",
-        "title": "How to apply a payment to an invoice from AL code (3 simple ways)",
-        "date": "2026-11-03",
-        "type": "solution",
-        "tags": [
-            "AL",
-            "Payables",
-            "Vendor Ledger Entry",
-            "Application",
-            "Business Central"
-        ],
-        "summary": "A user can apply a payment to an invoice in two clicks. Doing the same from AL code is not so obvious. Here are three simple ways to do it, with code, and the small mistakes to avoid. I learned this by reading blogs and the Business Central base app code.",
-        "readingTime": 10
-    },
-    {
-        "slug": "2026-11-04-gst-explained-simply-from-basics-to-business-central",
-        "title": "GST explained simply: from \"what is GST\" to \"why is GST not coming in BC\"",
-        "date": "2026-11-04",
-        "type": "functional",
-        "tags": [
-            "GST",
-            "India",
-            "Business Central",
-            "Functional",
-            "Finance Basics",
-            "Tax Engine"
-        ],
-        "summary": "GST in simple words, the way I finally understood it. Who actually pays GST, where CGST, SGST and IGST money goes, registered and unregistered vendors, input credit and GSTR-2B, reverse charge, and at the end a Business Central checklist for when GST is not coming.",
-        "readingTime": 21
-    },
-    {
-        "slug": "2026-11-06-purchase-order-posting-entries-explained",
-        "title": "What happens when you post a purchase in Business Central? Every entry, step by step",
-        "date": "2026-11-06",
-        "type": "functional",
-        "tags": [
-            "Business Central",
-            "Purchase",
-            "Finance Basics",
-            "Functional",
-            "GST",
-            "TDS",
-            "India"
-        ],
-        "summary": "Purchase posting explained for developers with zero finance background. We start with the simplest purchase (one G/L line, no tax), then add GST, then an item, then mix both, then TDS and reverse charge. One small step at a time, with every entry BC creates and why.",
-        "readingTime": 22
-    },
-     {
-        "slug": "2026-11-09-direct-paste-excel-rows-into-business-central",
-        "title": "Direct Paste: copy rows from Excel and paste them straight into Business Central (open source)",
-        "date": "2026-11-09",
-        "type": "solution",
-        "tags": [
-            "Control Add-in",
-            "AL",
-            "JavaScript",
-            "Excel",
-            "Data Import",
-            "Open Source",
-            "Business Central"
-        ],
-        "summary": "I built a small free tool called Direct Paste. You copy rows from Excel, paste them in Business Central, check the columns once, and BC checks every row before saving anything. Here's how it looks and how I made it work.",
-        "readingTime": 14
-    },
-    {
-        "slug": "2026-11-11-unique-secondary-keys-in-al",
-        "title": "Unique = true on a secondary key: what it does, and how I found it by accident",
-        "date": "2026-11-11",
-        "type": "concept",
-        "tags": [
-            "AL",
-            "Keys",
-            "Tables",
-            "Data Validation",
-            "Business Central"
-        ],
-        "summary": "My table's primary key was Entry No., but BC still refused to insert the same record twice. The reason was one line I hadn't noticed, Unique = true on a secondary key. Here's what it does, how it differs from the primary key, and why it beats the usual SetRange + FindFirst + Error check.",
-        "readingTime": 8
-    },
-    {
-        "slug": "2026-11-12-why-entry-no-skips-numbers-autoincrement",
-        "title": "Why does my Entry No. skip numbers? AutoIncrement gaps, explained",
-        "date": "2026-11-12",
-        "type": "concept",
-        "tags": [
-            "AL",
-            "Keys",
-            "Tables",
-            "AutoIncrement",
-            "Business Central"
-        ],
-        "summary": "Entry No. goes 1, 2, 3, 4, 5, then 7. Nobody deleted number 6. AutoIncrement is designed to leave gaps, and once you know why, you'll know when it's the right choice and when you need something else.",
-        "readingTime": 8
-    },
-    {
-        "slug": "2026-11-13-dimensions-and-dimension-set-id-explained",
-        "title": "Dimensions in Business Central: how one Dimension Set ID holds all your dimensions",
-        "date": "2026-11-13",
-        "type": "concept",
-        "tags": [
-            "Dimensions",
-            "Finance",
-            "AL",
-            "DimensionManagement",
-            "Business Central"
-        ],
-        "summary": "Every posted entry in BC carries just one number for all its dimensions, the Dimension Set ID. Same combination, same number, every time, in any order. I'll explain what dimensions are, how BC finds that number using a small \"notebook\" table, and how to work with dimensions in AL.",
-        "readingTime": 15
-    },
-    {
-        "slug": "2026-11-23-api-timeouts-staging-table-job-queue-retries",
-        "title": "Don't post inside the API call: staging table, job queue and retries in Business Central",
-        "date": "2026-11-23",
-        "type": "issue",
-        "tags": [
-            "AL",
-            "Integration",
-            "API",
-            "Job Queue",
-            "Business Central"
-        ],
-        "summary": "An outside system sends 100 records per $batch call, and in the busy hour the calls start timing out. I'll explain how I split the work into a fast receive-and-check part and a background posting part, with idempotency, our own status codes, retries that know which errors to retry, and a callback so the other system always knows what happened.",
-        "readingTime": 18
-    },
-    {
-        "slug": "2026-11-24-bc-cicd-azure-devops-without-alops",
-        "title": "CI/CD for Business Central in Azure DevOps, with only free Microsoft tools",
-        "date": "2026-11-24",
-        "type": "solution",
-        "tags": [
-            "CI/CD",
-            "Azure DevOps",
-            "DevOps",
-            "AL",
-            "Business Central"
-        ],
-        "summary": "A simple Azure DevOps pipeline that compiles a Business Central extension and publishes it to a sandbox on every push to main. No ALOps, no Docker, just Microsoft's free BcContainerHelper and one YAML file, explained step by step.",
-        "readingTime": 11
-    }
+  {
+    "slug": "2026-11-29-smart-home-a-role-center-you-design-yourself-in-business-central",
+    "title": "Smart Home: a role center you design yourself in Business Central",
+    "date": "2026-11-29",
+    "type": "solution",
+    "tags": [
+      "Role Center",
+      "Control Add-in",
+      "AL",
+      "JavaScript",
+      "Notifications",
+      "Business Central"
+    ],
+    "summary": "I built Smart Home, a Business Central home page that every user can design without code, with one bell for all their alerts. Here's what it does, how easy it is to set up, and how it works inside.",
+    "readingTime": 9
+  },
+  {
+    "slug": "2026-11-24-bc-cicd-azure-devops-without-alops",
+    "title": "CI/CD for Business Central in Azure DevOps, with only free Microsoft tools",
+    "date": "2026-11-24",
+    "type": "solution",
+    "tags": [
+      "CI/CD",
+      "Azure DevOps",
+      "DevOps",
+      "AL",
+      "Business Central"
+    ],
+    "summary": "A simple Azure DevOps pipeline that compiles a Business Central extension and publishes it to a sandbox on every push to main. No ALOps, no Docker, just Microsoft's free BcContainerHelper and one YAML file, explained step by step.",
+    "readingTime": 10
+  },
+  {
+    "slug": "2026-11-23-api-timeouts-staging-table-job-queue-retries",
+    "title": "Don't post inside the API call: staging table, job queue and retries in Business Central",
+    "date": "2026-11-23",
+    "type": "issue",
+    "tags": [
+      "AL",
+      "Integration",
+      "API",
+      "Job Queue",
+      "Business Central"
+    ],
+    "summary": "An outside system sends 100 records per $batch call, and in the busy hour the calls start timing out. I'll explain how I split the work into a fast receive-and-check part and a background posting part, with idempotency, our own status codes, retries that know which errors to retry, and a callback so the other system always knows what happened.",
+    "readingTime": 17
+  },
+  {
+    "slug": "2026-11-13-dimensions-and-dimension-set-id-explained",
+    "title": "\"Dimensions in Business Central: how one Dimension Set ID holds all your dimensions\"",
+    "date": "2026-11-13",
+    "type": "concept",
+    "tags": [
+      "Dimensions",
+      "Finance",
+      "AL",
+      "DimensionManagement",
+      "Business Central"
+    ],
+    "summary": "Every posted entry in BC carries just one number for all its dimensions, the Dimension Set ID. Same combination, same number, every time, in any order. I'll explain what dimensions are, how BC finds that number using a small \"notebook\" table, and how to work with dimensions in AL.",
+    "readingTime": 20
+  },
+  {
+    "slug": "2026-11-12-why-entry-no-skips-numbers-autoincrement",
+    "title": "\"Why does my Entry No. skip numbers? AutoIncrement gaps, explained\"",
+    "date": "2026-11-12",
+    "type": "concept",
+    "tags": [
+      "AL",
+      "Keys",
+      "Tables",
+      "AutoIncrement",
+      "Business Central"
+    ],
+    "summary": "Entry No. goes 1, 2, 3, 4, 5, then 7. Nobody deleted number 6. AutoIncrement is designed to leave gaps, and once you know why, you'll know when it's the right choice and when you need something else.",
+    "readingTime": 6
+  },
+  {
+    "slug": "2026-11-11-unique-secondary-keys-in-al",
+    "title": "\"Unique = true on a secondary key: what it does, and how I found it by accident\"",
+    "date": "2026-11-11",
+    "type": "concept",
+    "tags": [
+      "AL",
+      "Keys",
+      "Tables",
+      "Data Validation",
+      "Business Central"
+    ],
+    "summary": "My table's primary key was Entry No., but BC still refused to insert the same record twice. The reason was one line I hadn't noticed, Unique = true on a secondary key. Here's what it does, how it differs from the primary key, and why it beats the usual SetRange + FindFirst + Error check.",
+    "readingTime": 9
+  },
+  {
+    "slug": "2026-11-09-direct-paste-excel-rows-into-business-central",
+    "title": "\"Direct Paste: copy rows from Excel and paste them straight into Business Central (open source)\"",
+    "date": "2026-11-09",
+    "type": "solution",
+    "tags": [
+      "Control Add-in",
+      "AL",
+      "JavaScript",
+      "Excel",
+      "Data Import",
+      "Open Source",
+      "Business Central"
+    ],
+    "summary": "I built a small free tool called Direct Paste. You copy rows from Excel, paste them in Business Central, check the columns once, and BC checks every row before saving anything. Here's how it looks and how I made it work.",
+    "readingTime": 13
+  },
+  {
+    "slug": "2026-11-06-purchase-order-posting-entries-explained",
+    "title": "What happens when you post a purchase in Business Central? Every entry, step by step",
+    "date": "2026-11-06",
+    "type": "feature",
+    "tags": [
+      "Business Central",
+      "Purchase",
+      "Finance Basics",
+      "Functional",
+      "GST",
+      "TDS",
+      "India"
+    ],
+    "summary": "Purchase posting explained for developers with zero finance background. We start with the simplest purchase (one G/L line, no tax), then add GST, then an item, then mix both, then TDS and reverse charge. One small step at a time, with every entry BC creates and why.",
+    "readingTime": 22
+  },
+  {
+    "slug": "2026-11-04-gst-explained-simply-from-basics-to-business-central",
+    "title": "GST explained simply- 'from what is GST' to 'why is GST' not coming in BC",
+    "date": "2026-11-04",
+    "type": "feature",
+    "tags": [
+      "GST",
+      "India",
+      "Business Central",
+      "Functional",
+      "Finance Basics",
+      "Tax Engine"
+    ],
+    "summary": "GST in simple words, the way I finally understood it. Who actually pays GST, where CGST, SGST and IGST money goes, registered and unregistered vendors, input credit and GSTR-2B, reverse charge, and at the end a Business Central checklist for when GST is not coming.",
+    "readingTime": 21
+  },
+  {
+    "slug": "2026-11-04-generate-gst-tax-rates-automatically",
+    "title": "\"I stopped filling GST rates in Excel: generating thousands of GST tax rates in Business Central automatically\"",
+    "date": "2026-11-04",
+    "type": "solution",
+    "tags": [
+      "GST",
+      "India",
+      "Tax Engine",
+      "AL",
+      "Automation",
+      "Business Central"
+    ],
+    "summary": "One HSN code can need over 100 GST rate lines in Business Central, and a company has hundreds of HSN codes. Instead of exporting to Excel, filling rows and importing back, I built a generator that creates every rate from data BC already has. Here's why I built it, how it works, why the duplicate check matters so much, and how you can build your own.",
+    "readingTime": 35
+  },
+  {
+    "slug": "2026-11-03-apply-payment-to-invoice-in-al-code",
+    "title": "How to apply a payment to an invoice from AL code (3 simple ways)",
+    "date": "2026-11-03",
+    "type": "solution",
+    "tags": [
+      "AL",
+      "Payables",
+      "Vendor Ledger Entry",
+      "Application",
+      "Business Central"
+    ],
+    "summary": "A user can apply a payment to an invoice in two clicks. Doing the same from AL code is not so obvious. Here are three simple ways to do it, with code, and the small mistakes to avoid. I learned this by reading blogs and the Business Central base app code.",
+    "readingTime": 10
+  },
+  {
+    "slug": "2026-11-02-no-series-peeknextno-vs-getnextno",
+    "title": "No. Series in AL, simply explained: GetNextNo, PeekNextNo, and how to number a new document",
+    "date": "2026-11-02",
+    "type": "feature",
+    "tags": [
+      "AL",
+      "No. Series",
+      "Business Central",
+      "Basics"
+    ],
+    "summary": "GetNextNo takes a number. PeekNextNo only looks at it. That one difference decides whether your documents get clean numbers or duplicates. Here's how No. Series works, how to give a number to a new record the way Business Central does, when PeekNextNo is the right choice, and when to use the batch version.",
+    "readingTime": 10
+  },
+  {
+    "slug": "2026-10-31-commit-in-al-what-it-really-means",
+    "title": "Commit() in AL: what I wish someone had told me earlier",
+    "date": "2026-10-31",
+    "type": "feature",
+    "tags": [
+      "AL",
+      "Commit",
+      "CommitBehavior",
+      "Transactions",
+      "Business Central"
+    ],
+    "summary": "For a long time I thought Commit() meant \"save\". It doesn't, and that misunderstanding can quietly break your data. Here's what I learned about Commit, the hidden commit in Codeunit.Run, and how CommitBehavior protects your code from other people's commits. Part 3 of a short series on locking.",
+    "readingTime": 8
+  },
+  {
+    "slug": "2026-10-30-what-is-a-lock-and-what-locktable-really-locks",
+    "title": "What is a lock, and what does LockTable really lock?",
+    "date": "2026-10-30",
+    "type": "feature",
+    "tags": [
+      "AL",
+      "Locking",
+      "LockTable",
+      "Performance",
+      "Business Central"
+    ],
+    "summary": "Using the same IT budget example as part 1, let's see what a lock is, how long it lives, and why LockTable doesn't lock the whole table the moment you call it. Part 2 of a short series on locking.",
+    "readingTime": 5
+  },
+  {
+    "slug": "2026-10-29-readisolation-in-al-explained-simply",
+    "title": "ReadIsolation in AL, explained with one simple example",
+    "date": "2026-10-29",
+    "type": "feature",
+    "tags": [
+      "AL",
+      "ReadIsolation",
+      "Locking",
+      "Performance",
+      "Business Central"
+    ],
+    "summary": "Forget the definitions. Let's take one budget line, two users and one moment in time, and replay it once for each ReadIsolation level. By the end you'll know exactly what each level does and when to use it. Part 1 of a short series on locking.",
+    "readingTime": 7
+  },
+  {
+    "slug": "2026-10-28-journal-out-of-balance-errors-code-api",
+    "title": "\"Document is out of balance: why journals created by code or APIs fail, and how to find the line that's off\"",
+    "date": "2026-10-28",
+    "type": "issue",
+    "tags": [
+      "AL",
+      "General Journal",
+      "Posting",
+      "API",
+      "Finance",
+      "Business Central"
+    ],
+    "summary": "Your code or API creates journal lines, and posting stops with \"out of balance by 200\". Here is how Business Central checks the balance, the seven usual causes, a small AL tool that points to the exact document, and how to build journal lines that always balance.",
+    "readingTime": 17
+  },
+  {
+    "slug": "2026-10-27-page-background-task-purchase-gst-totals",
+    "title": "Show purchase totals and GST without slowing down the page: Page Background Tasks in AL",
+    "date": "2026-10-27",
+    "type": "solution",
+    "tags": [
+      "AL",
+      "Performance",
+      "Page Background Task",
+      "Purchase",
+      "Business Central"
+    ],
+    "summary": "Users wanted to see line totals and GST on the Purchase Order itself, but calculating them made the page slow. Page Background Tasks let the page open at once and fill the totals a moment later. Here is how it works, step by step.",
+    "readingTime": 9
+  },
+  {
+    "slug": "2026-10-26-bc29-table-extension-fields-same-sql-table",
+    "title": "BC 29 changes how table extensions are stored, and why your keys just got more powerful",
+    "date": "2026-10-26",
+    "type": "feature",
+    "tags": [
+      "AL",
+      "Table Extension",
+      "Keys",
+      "Performance",
+      "Business Central"
+    ],
+    "summary": "From Business Central version 29, your table extension fields sit in the same SQL table as the base table. What changed, why it matters for keys, the story of how we got here, and 12 \"Did you know?\" facts on keys, Blobs and SetLoadFields, each explained simply.",
+    "readingTime": 11
+  },
+  {
+    "slug": "2026-10-25-json-in-al-object-array-token-value",
+    "title": "JsonObject, JsonArray, JsonToken, JsonValue: how I finally understood JSON in AL",
+    "date": "2026-10-25",
+    "type": "solution",
+    "tags": [
+      "AL",
+      "JSON",
+      "JsonObject",
+      "Integration",
+      "Business Central"
+    ],
+    "summary": "Four JSON types with confusing names. Once I pictured them as a cupboard, boxes and a parcel, reading JSON in AL became easy. Let's read a real order together, step by step, and write one back.",
+    "readingTime": 10
+  },
+  {
+    "slug": "2026-10-24-http-requests-in-al-httpclient-headers",
+    "title": "Calling an API from AL: what I wish someone had told me about HttpClient and headers",
+    "date": "2026-10-24",
+    "type": "solution",
+    "tags": [
+      "AL",
+      "API",
+      "HttpClient",
+      "Integration",
+      "Business Central"
+    ],
+    "summary": "Request, response, headers, content... When I started with integrations, these words confused me more than the code. Here is how I understand them now, with GET, POST and PATCH examples in AL you can try today.",
+    "readingTime": 9
+  },
+  {
+    "slug": "2026-10-23-cbc-and-iv-questions-answered",
+    "title": "How CBC and the IV really work: 10 questions everyone asks, answered with one real example",
+    "date": "2026-10-23",
+    "type": "snippet",
+    "tags": [
+      "Security",
+      "Encryption",
+      "AES",
+      "CBC",
+      "IV"
+    ],
+    "summary": "Why is the message cut into pieces? Doesn't mixing 16 + 16 bytes give 32? Where does the IV go, and how does the receiver decrypt? One real AES example, followed step by step.",
+    "readingTime": 8
+  },
+  {
+    "slug": "2026-10-22-merge-pdfs-in-business-central-pure-al",
+    "title": "Merge PDFs in Business Central with pure AL (no ControlAddIn, no Azure), and one problem I need your help with",
+    "date": "2026-10-22",
+    "type": "solution",
+    "tags": [
+      "AL",
+      "PDF",
+      "Reports",
+      "OnPreRendering",
+      "Business Central"
+    ],
+    "summary": "Upload any number of PDFs on a page and download them as one merged file, using only AL and the report OnPreRendering trigger. It works, but the result starts with one blank page. What I tried, and a request for your ideas.",
+    "readingTime": 11
+  },
+  {
+    "slug": "2026-10-20-encryption-basics-hashing-aes-rsa",
+    "title": "Encryption explained like a story: hashing, AES, RSA, keys, IV and chaining (Part 1)",
+    "date": "2026-10-21",
+    "type": "snippet",
+    "tags": [
+      "Security",
+      "Encryption",
+      "Hashing",
+      "AES",
+      "RSA"
+    ],
+    "summary": "No coding knowledge needed. Locked boxes, fingerprints, padlocks and suitcases explain hashing, AES, RSA, public and private keys, IV and chaining in plain words.",
+    "readingTime": 9
+  },
+  {
+    "slug": "2026-10-20-singleinstance-vs-bindsubscription",
+    "title": "SingleInstance vs BindSubscription: run an event subscriber only when you want it",
+    "date": "2026-10-20",
+    "type": "solution",
+    "tags": [
+      "AL",
+      "Events",
+      "BindSubscription",
+      "SingleInstance",
+      "Business Central"
+    ],
+    "summary": "Need a subscriber to run only during your own process, not every time a user works? See why a SingleInstance flag is risky, and how BindSubscription solves it cleanly.",
+    "readingTime": 6
+  },
+  {
+    "slug": "2026-10-19-n-plus-1-query-in-al",
+    "title": "N+1 queries in AL: why a simple loop makes Business Central slow, and how to fix it",
+    "date": "2026-10-19",
+    "type": "issue",
+    "tags": [
+      "AL",
+      "Performance",
+      "N+1 Query",
+      "Reports",
+      "Business Central"
+    ],
+    "summary": "A loop that looks harmless can send thousands of extra SQL statements. Learn to spot the N+1 pattern in AL, measure it, and fix it four ways.",
+    "readingTime": 8
+  },
+  {
+    "slug": "2026-10-19-json-viewer-colour-html-page",
+    "title": "Show request and response JSON in colour on a Business Central page (WebPageViewer)",
+    "date": "2026-10-19",
+    "type": "solution",
+    "tags": [
+      "AL",
+      "JSON",
+      "WebPageViewer",
+      "Integration",
+      "Business Central"
+    ],
+    "summary": "Build a log page that shows the request and response JSON side by side, indented and colour-coded like a code editor, using the built-in WebPageViewer and a small recursive procedure.",
+    "readingTime": 11
+  },
+  {
+    "slug": "2026-10-19-isolated-storage-secrets-masked",
+    "title": "Stop storing API keys in a Business Central field: use Isolated Storage and a masked field",
+    "date": "2026-10-19",
+    "type": "solution",
+    "tags": [
+      "AL",
+      "Security",
+      "Isolated Storage",
+      "SecretText",
+      "Business Central"
+    ],
+    "summary": "Keep API keys and passwords out of your setup table. Store them encrypted in Isolated Storage, show them masked on the page, and read them back as SecretText.",
+    "readingTime": 7
+  },
+  {
+    "slug": "2026-10-18-permission-set-for-every-extension",
+    "title": "Ship a PermissionSet object with every extension",
+    "date": "2026-10-18",
+    "type": "solution",
+    "tags": [
+      "AL",
+      "Permissions",
+      "PTE"
+    ],
+    "summary": "A complete starter permission set so users can be assigned access the moment your extension is installed.",
+    "readingTime": 1
+  },
+  {
+    "slug": "2026-10-17-exit-vs-currreport-skip",
+    "title": "Why `exit` doesn't skip a record in a report",
+    "date": "2026-10-17",
+    "type": "issue",
+    "tags": [
+      "AL",
+      "Reports"
+    ],
+    "summary": "Calling exit in OnAfterGetRecord leaves the trigger but the row is still printed. Use CurrReport.Skip().",
+    "readingTime": 1
+  },
+  {
+    "slug": "2026-10-16-commit-every-100-records",
+    "title": "Commit every 100 records in AL with mod",
+    "date": "2026-10-16",
+    "type": "snippet",
+    "tags": [
+      "AL",
+      "Performance",
+      "Business Central"
+    ],
+    "summary": "A tiny pattern for long-running batch jobs so one failure doesn't roll back hours of work.",
+    "readingTime": 1
+  },
+  {
+    "slug": "2026-10-15-amount-in-words-rdlc-report",
+    "title": "Amount in words in RDLC reports (Lakh and Crore, any currency)",
+    "date": "2026-10-15",
+    "type": "solution",
+    "tags": [
+      "RDLC",
+      "Reports",
+      "Amount in Words",
+      "India"
+    ],
+    "summary": "Paste one block of VB code into your RDLC report and print any amount in words, in lakhs and crores, for INR and 15 other currencies.",
+    "readingTime": 6
+  }
 ]

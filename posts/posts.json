@@ -1,5 +1,22 @@
 [
   {
+    "slug": "2026-12-07-gst-availment-non-availment-reverse-charge-gl-entries",
+    "title": "GST on a purchase invoice: availment, non-availment and reverse charge, with the exact G/L entries",
+    "date": "2026-12-07",
+    "type": "functional",
+    "tags": [
+      "GST",
+      "India",
+      "Business Central",
+      "Purchase",
+      "Finance Basics",
+      "Functional",
+      "Reverse Charge"
+    ],
+    "summary": "One purchase line, five GST cases. No GST, GST with availment, GST with non-availment, and reverse charge with availment and non-availment. For each one, the exact G/L entries Business Central creates, and why.",
+    "readingTime": 10
+  },
+  {
     "slug": "2026-11-29-smart-home-a-role-center-you-design-yourself-in-business-central",
     "title": "Smart Home: a role center you design yourself in Business Central",
     "date": "2026-11-29",

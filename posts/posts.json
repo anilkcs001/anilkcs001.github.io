@@ -1,5 +1,21 @@
 [
   {
+    "slug": "2026-12-16-arrays-lists-and-dictionaries-in-al",
+    "title": "Arrays, Lists and Dictionaries in AL, explained simply with real Business Central examples",
+    "date": "2026-12-16",
+    "type": "concept",
+    "tags": [
+      "AL",
+      "Arrays",
+      "List",
+      "Dictionary",
+      "Basics",
+      "Business Central"
+    ],
+    "summary": "An egg tray, a shopping list and your phone contacts. That's all you need to understand arrays, lists and dictionaries in AL. With real Business Central examples, the traps, and when to use a temporary table instead.",
+    "readingTime": 11
+  },
+  {
     "slug": "2026-12-07-gst-availment-non-availment-reverse-charge-gl-entries",
     "title": "GST on a purchase invoice: availment, non-availment and reverse charge, with the exact G/L entries",
     "date": "2026-12-07",

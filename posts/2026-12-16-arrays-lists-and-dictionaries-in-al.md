@@ -3,16 +3,46 @@ title: Arrays, Lists and Dictionaries in AL, explained simply with real Business
 date: 2026-12-16
 type: concept
 tags: AL, Arrays, List, Dictionary, Basics, Business Central
-summary: An egg tray, a shopping list and your phone contacts. That's all you need to understand arrays, lists and dictionaries in AL. With real Business Central examples, the traps, and when to use a temporary table instead.
+summary: I first understood arrays by opening the Budget matrix page and asking "how does this page show months as columns?". Here's that story, and then arrays, lists and dictionaries explained simply, with real Business Central examples, the traps, and when to use a temporary table instead.
 ---
 
-For a long time, whenever I had to keep some values in memory, I used a temporary table for everything.
+## How I learned this
 
-Total per customer? Temporary table. List of error messages? Temporary table. Twelve monthly totals? Twelve variables, `Jan`, `Feb`, `Mar`... I'm not joking.
+I didn't learn arrays from a tutorial. I learned them from a page that confused me.
 
-It worked. But the code was long and slow to write. Then I properly learned three small things that AL already gives us: **arrays**, **lists** and **dictionaries**. Now half of my helper code is gone.
+I was working on budgets and opened the **Budget** page in Business Central. G/L accounts going down, and **months going across**: January, February, March... Click **Next Set**, and the columns move to the next months.
 
-In this post we'll learn all three in simple language. First a real-life picture, then the AL code, then a real Business Central use. At the end there's a table to decide which one to use.
+I looked at it and thought: **how is this page built?**
+
+A normal list page has fixed fields, and each column is one field in a table. But here the columns are months, and they change when I change the period. There's no table with a field called "January".
+
+So I opened the code of the matrix page. Simplified, I found something like this:
+
+```al
+var
+    MatrixColumnCaptions: array[12] of Text[1024];   // the column headings
+    MatrixCellData: array[12] of Decimal;            // the amounts in the cells
+```
+
+And the columns on the page were not table fields. They were these array boxes:
+
+```al
+field(Field1; MatrixCellData[1])
+{
+    CaptionClass = '3,' + MatrixColumnCaptions[1];
+}
+field(Field2; MatrixCellData[2])
+{
+    CaptionClass = '3,' + MatrixColumnCaptions[2];
+}
+// ... and so on
+```
+
+*(Simplified. Open the matrix page in your BC version to see the exact names and number of columns.)*
+
+That's when it clicked. In AL you must define every field on a page when you write it. You can't add a 13th column while the page is running. So Microsoft made a **fixed set of columns** with an **array behind them**. When you open the page or click **Next Set**, the code just refills the boxes: period names into the captions array, budget amounts into the data array. The columns never change. Only what's inside the boxes changes.
+
+After that, I wanted to know what else AL gives us for keeping values in memory. That's how I got to lists and dictionaries. Let me explain all three the way I understand them now.
 
 ---
 
@@ -56,7 +86,7 @@ Three things to note:
 
 ### Real example: sales per month
 
-Finance asks: "Show me sales for each month of this year." Twelve months, always twelve. That's an egg tray.
+Finance asks: "Show me sales for each month of this year." Twelve months, always twelve. That's an egg tray, just like the Budget page.
 
 ```al
 procedure ShowMonthlySales(Year: Integer)
@@ -85,8 +115,9 @@ See the trick: the **month number is the box number**. No `if Month = 1 then Jan
 
 ### Where BC itself uses arrays
 
-You've already used arrays without noticing:
+Once you know what to look for, you see arrays everywhere:
 
+- **Matrix pages** like Budget: fixed columns, with arrays for the captions and the amounts behind them.
 - **Shortcut dimensions:** `ShortcutDimCode: array[8] of Code[20]`. That's why BC has exactly 8 shortcut dimension columns on journals and documents.
 - **Addresses:** the **Format Address** codeunit fills `AddrArray: array[8] of Text[100]`, one line of the address in each box. That's what prints the address on your invoice reports.
 
@@ -268,11 +299,14 @@ Read the loop slowly:
 - **First time we see this customer?** `Add` a new pair.
 
 At the end, `Keys()` gives a list of all customers, and we print each one's total.
+
+Compare it with the month example. It's the **same idea**. In the array, the month number was the box. Here, the customer number is the box. That's the difference: an array's box is always a number 1 to N, a dictionary's box can be any key.
+
 > For a small or medium report, this is perfect. For very large data, a **Query** object with `Sum` is better, because SQL does the adding, not AL.
 
 ### Real example: a cache to stop the N+1 problem
 
-In my [N+1 post](./2026-10-19-n-plus-1-query-in-al.md) we saw how reading the Item table inside a loop for every line makes a report slow. If 1,000 lines have only 20 different items, why read the Item table 1,000 times?
+In my [N+1 post](#/post/2026-10-19-n-plus-1-query-in-al) we saw how reading the Item table inside a loop for every line makes a report slow. If 1,000 lines have only 20 different items, why read the Item table 1,000 times?
 
 A dictionary remembers what we already read:
 
@@ -317,7 +351,7 @@ Each key becomes a column you can filter on in KQL.
 
 ---
 
-## 4. Three traps I fell into
+## 4. Three traps to watch out for
 
 ### Trap 1: Lists and dictionaries are "shared", not copied
 
@@ -391,16 +425,16 @@ A simple way to decide: ask yourself **"How will I find the value later?"**
 
 ## What I want you to remember
 
-- **Array = egg tray.** Fixed size, index starts at **1**.
+- **Array = egg tray.** Fixed size, index starts at **1**. Matrix pages like Budget are built this way.
 - **List = shopping list.** Grows and shrinks, keeps order, easy `foreach`.
 - **Dictionary = phone contacts.** Unique key → value, very fast lookup.
 - **Lists and dictionaries are shared, not copied.** Use `AddRange` for a real copy.
 - `Add` fails on an existing key. `Set` doesn't. Use `Get(key, var value)` to read safely.
 - Need whole records, filters or a page? Use a **temporary table**.
 
-Next time you're about to create a temporary table just to hold a few numbers, stop and ask: is this an egg tray, a shopping list or my phone contacts?
+And one tip from how I learned this: when a Business Central page makes you think "how did they build this?", open the code. It's the best teacher.
 
-*If you have a favourite use of dictionaries or lists in your BC code, tell me in the comments. I'm always looking for better patterns.*
+*If you have a favourite use of dictionaries or lists in your BC code, tell me in the comments.*
 
 ---
 
@@ -410,3 +444,4 @@ Next time you're about to create a temporary table just to hold a few numbers, s
 - [Dictionary data type, Microsoft Learn](https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/methods-auto/dictionary/dictionary-data-type)
 - [Array data type, Microsoft Learn](https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/methods-auto/array/array-data-type)
 - [Creating custom telemetry events (LogMessage), Microsoft Learn](https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-instrument-application-for-telemetry)
+- Business Central base application: the **Budget** page and its matrix subpage, and the **Format Address** codeunit

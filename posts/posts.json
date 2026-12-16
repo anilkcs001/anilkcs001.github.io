@@ -12,8 +12,8 @@
       "Basics",
       "Business Central"
     ],
-    "summary": "An egg tray, a shopping list and your phone contacts. That's all you need to understand arrays, lists and dictionaries in AL. With real Business Central examples, the traps, and when to use a temporary table instead.",
-    "readingTime": 11
+    "summary": "I first understood arrays by opening the Budget matrix page and asking \"how does this page show months as columns?\". Here's that story, and then arrays, lists and dictionaries explained simply, with real Business Central examples, the traps, and when to use a temporary table instead.",
+    "readingTime": 12
   },
   {
     "slug": "2026-12-07-gst-availment-non-availment-reverse-charge-gl-entries",

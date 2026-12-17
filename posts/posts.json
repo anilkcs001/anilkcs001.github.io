@@ -1,5 +1,21 @@
 [
   {
+    "slug": "2026-12-18-e-invoice-explained-simply-in-business-central",
+    "title": "\"E-invoice in Business Central: how I finally understood it, from the basics to the code\"",
+    "date": "2026-12-18",
+    "type": "functional",
+    "tags": [
+      "E-Invoice",
+      "GST",
+      "India",
+      "Business Central",
+      "Functional",
+      "Finance Basics"
+    ],
+    "summary": "The first time I heard \"e-invoice\", I thought it means emailing the invoice PDF. This is how I learned what it really is, step by step: the stamp, IRN and QR, the JSON, how Business Central does it, the two codeunits behind it, and how the e-way bill fits in.",
+    "readingTime": 14
+  },
+  {
     "slug": "2026-12-16-interfaces-in-al-with-an-approval-example",
     "title": "Interfaces in AL, explained simply: what I found inside Purchase posting",
     "date": "2026-12-16",

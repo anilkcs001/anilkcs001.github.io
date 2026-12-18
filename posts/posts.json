@@ -1,8 +1,24 @@
 [
   {
-    "slug": "2026-12-18-e-invoice-explained-simply-in-business-central",
-    "title": "\"E-invoice in Business Central: how I finally understood it, from the basics to the code\"",
+    "slug": "2026-12-18-how-preview-posting-really-works",
+    "title": "\"How Preview Posting really works: Business Central posts for real, then throws an error on purpose\"",
     "date": "2026-12-18",
+    "type": "concept",
+    "tags": [
+      "AL",
+      "Posting",
+      "Preview Posting",
+      "Events",
+      "Commit",
+      "Business Central"
+    ],
+    "summary": "I always thought Preview Posting was a separate \"calculation\" that only shows what will happen. Then I opened the code. BC actually posts the document, copies every entry into memory, and then throws an error on purpose so the database rolls back. This is how I learned it, and what it means for the code we write.",
+    "readingTime": 10
+  },
+  {
+    "slug": "2026-12-15-e-invoice-explained-simply-in-business-central",
+    "title": "\"E-invoice in Business Central: how I finally understood it, from the basics to the code\"",
+    "date": "2026-12-15",
     "type": "functional",
     "tags": [
       "E-Invoice",
@@ -16,9 +32,9 @@
     "readingTime": 14
   },
   {
-    "slug": "2026-12-16-interfaces-in-al-with-an-approval-example",
+    "slug": "2026-12-14-interfaces-in-al-with-an-approval-example",
     "title": "Interfaces in AL, explained simply: what I found inside Purchase posting",
-    "date": "2026-12-16",
+    "date": "2026-12-14",
     "type": "concept",
     "tags": [
       "AL",
@@ -32,9 +48,9 @@
     "readingTime": 21
   },
   {
-    "slug": "2026-12-16-arrays-lists-and-dictionaries-in-al",
+    "slug": "2026-12-13-arrays-lists-and-dictionaries-in-al",
     "title": "Arrays, Lists and Dictionaries in AL, explained simply with real Business Central examples",
-    "date": "2026-12-16",
+    "date": "2026-12-13",
     "type": "concept",
     "tags": [
       "AL",

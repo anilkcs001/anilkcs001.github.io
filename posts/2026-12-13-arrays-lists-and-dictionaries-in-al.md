@@ -1,6 +1,6 @@
 ---
 title: Arrays, Lists and Dictionaries in AL, explained simply with real Business Central examples
-date: 2026-12-16
+date: 2026-12-13
 type: concept
 tags: AL, Arrays, List, Dictionary, Basics, Business Central
 summary: I first understood arrays by opening the Budget matrix page and asking "how does this page show months as columns?". Here's that story, and then arrays, lists and dictionaries explained simply, with real Business Central examples, the traps, and when to use a temporary table instead.

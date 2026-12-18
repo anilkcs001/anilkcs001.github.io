@@ -1,6 +1,6 @@
 ---
 title: Interfaces in AL, explained simply: what I found inside Purchase posting
-date: 2026-12-16
+date: 2026-12-14
 type: concept
 tags: AL, Interface, Enum, Extensibility, Purchase, Business Central
 summary: I pressed F12 on something in Purchase posting and landed on an "interface" with only procedure names and no code. This is how I understood what an interface is, why Microsoft uses it, and how I used it to build one approval workflow engine for tables that standard Business Central doesn't support.

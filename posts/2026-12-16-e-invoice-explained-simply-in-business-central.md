@@ -1,6 +1,6 @@
 ---
 title: "E-invoice in Business Central: how I finally understood it, from the basics to the code"
-date: 2026-12-15
+date: 2026-12-16
 type: functional
 tags: E-Invoice, GST, India, Business Central, Functional, Finance Basics
 summary: The first time I heard "e-invoice", I thought it means emailing the invoice PDF. This is how I learned what it really is, step by step: the stamp, IRN and QR, the JSON, how Business Central does it, the two codeunits behind it, and how the e-way bill fits in.

@@ -18,9 +18,9 @@ window.SITE = {
     { label: 'Email',    url: 'mailto:anilkcs001@gmail.com' }
   ],
 
-  // Your live site address, no trailing slash. Needed for the RSS feed.
+  // Your live site address, no trailing slash. Needed for the RSS feed, sitemap.xml and the post pages Google reads.
   // Example: 'https://yourusername.github.io'
-  siteUrl: '',
+  siteUrl: 'https://anilkcs001.github.io',
 
   // Email subscribe box (optional). Use any newsletter service that gives you an embed form,
   // for example Buttondown. Copy the form's "action" address here. Leave empty to hide the email box.

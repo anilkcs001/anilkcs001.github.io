@@ -1,0 +1,40 @@
+name: Build post pages
+
+# Safety net: if a post is pushed without running "node tools/posts.js index",
+# this rebuilds posts.json, the post pages, sitemap.xml and feed.xml and saves them.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'posts/**'
+      - 'index.html'
+      - 'js/config.js'
+      - 'tools/posts.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: node tools/posts.js index
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A posts/posts.json post sitemap.xml feed.xml
+          if git diff --cached --quiet; then
+            echo "Nothing to update"
+            exit 0
+          fi
+          git commit -m "Build post pages"
+          git pull --rebase
+          git push

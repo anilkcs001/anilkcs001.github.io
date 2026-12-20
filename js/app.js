@@ -35,6 +35,21 @@
     return `<span class="badge ${x.cls}">${esc(x.label)}</span>`;
   };
 
+  // Each post has its own real page at /post/<slug>/ (made by tools/posts.js), so Google can read it.
+  // Old #/post/<slug> links still work.
+  const postUrl = (slug) => `/post/${encodeURIComponent(slug)}/`;
+  // Links between posts are written as #/post/<slug> in the Markdown. Point them at the real pages.
+  const fixPostLinks = (html) =>
+    html.replace(/href="#\/post\/([^"#?\/]+)\/?"/g, (m, slug) => `href="/post/${slug}/"`);
+
+  // The page to show: from the #/ part of the address, or from a real post address like /post/<slug>/
+  function routeParts() {
+    const h = location.hash.replace(/^#\/?/, '');
+    if (h) return h.split('/');
+    const m = location.pathname.match(/^\/post\/([^/]+)\/?$/);
+    return m ? ['post', m[1]] : [''];
+  }
+
   const isDark = () => document.documentElement.getAttribute('data-theme') !== 'light';
 
   const initials = (name) =>
@@ -281,7 +296,7 @@
 
   function cardHtml(p) {
     return `
-      <a class="card" href="#/post/${encodeURIComponent(p.slug)}">
+      <a class="card" href="${postUrl(p.slug)}">
         <div class="meta">${badge(p.type)}<span>${fmtDate(p.date)}</span><span>${p.readingTime} min read</span></div>
         <span class="latest-label">Latest</span>
         <span class="arrow" aria-hidden="true">↗</span>
@@ -325,7 +340,7 @@
             <h1><span class="grad-text">${esc(S.name)}</span></h1>
             <p class="lead">${esc(S.intro)}</p>
             <div class="link-row">
-              ${state.posts[0] ? `<a class="pill-link primary" href="#/post/${encodeURIComponent(state.posts[0].slug)}">Read the latest post →</a>` : ''}
+              ${state.posts[0] ? `<a class="pill-link primary" href="${postUrl(state.posts[0].slug)}">Read the latest post →</a>` : ''}
               <a class="pill-link" href="#/about">About me</a>${cvLink()}${links}
             </div>
           </div>
@@ -483,7 +498,8 @@
     if (idx < 0) return renderNotFound();
     const p = state.posts[idx];
 
-    app.innerHTML = '<p class="muted">Loading…</p>';
+    if (!app.hasAttribute('data-prerendered')) app.innerHTML = '<p class="muted">Loading…</p>';
+    app.removeAttribute('data-prerendered');
     let md;
     try {
       const res = await fetch(`posts/${encodeURIComponent(slug)}.md`, { cache: 'no-cache' });
@@ -505,14 +521,14 @@
         <div class="meta">${badge(p.type)}<span>${fmtDate(p.date)}</span><span>${p.readingTime} min read</span><span id="post-views" hidden></span></div>
         <h1>${esc(p.title)}</h1>
         <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-        <div class="prose" id="prose">${window.marked.parse(md)}</div>
+        <div class="prose" id="prose">${fixPostLinks(window.marked.parse(md))}</div>
         <div class="share"><button class="chip" id="share">Copy link</button></div>
       </article>
       <section class="ask" id="ask"></section>
       ${followBox()}
       <nav class="pager">
-        ${older ? `<a class="prev" href="#/post/${encodeURIComponent(older.slug)}"><small>← Older</small>${esc(older.title)}</a>` : '<span></span>'}
-        ${newer ? `<a class="next" href="#/post/${encodeURIComponent(newer.slug)}"><small>Newer →</small>${esc(newer.title)}</a>` : ''}
+        ${older ? `<a class="prev" href="${postUrl(older.slug)}"><small>← Older</small>${esc(older.title)}</a>` : '<span></span>'}
+        ${newer ? `<a class="next" href="${postUrl(newer.slug)}"><small>Newer →</small>${esc(newer.title)}</a>` : ''}
       </nav>`;
 
     enhanceCode(app.querySelector('#prose'));
@@ -657,7 +673,7 @@
 
   function route() {
     routeToken++;
-    const parts = location.hash.replace(/^#\/?/, '').split('/');
+    const parts = routeParts();
     const page = parts[0] || '';
     // Calm "reading mode" on post pages
     document.body.classList.toggle('reading', page === 'post');
@@ -723,7 +739,7 @@
     window.goatcounter = { no_onload: true };
     const count = () => {
       if (!window.goatcounter || !window.goatcounter.count) return;
-      const path = (location.hash || '#/').replace(/^#/, '') || '/';
+      const path = '/' + routeParts().join('/');
       if (path.indexOf('/admin') === 0 || path.indexOf('/toggle-goatcounter') === 0) return; // the private stats page is not a view
       window.goatcounter.count({ path: path, title: document.title });
     };

@@ -14,7 +14,7 @@ node tools/posts.js new "Your post title" --type issue --tags "AL, Reports"
 
 # 2. Open the new file in posts/ and write the content
 
-# 3. Rebuild the post list
+# 3. Rebuild the post list, the post pages Google reads, sitemap.xml and feed.xml
 node tools/posts.js index
 
 # 4. Preview locally (optional but recommended)
@@ -217,7 +217,7 @@ A short checklist.
 
 | Problem | Fix |
 |---------|-----|
-| New post is missing from the site | Run `node tools/posts.js index`, then commit and push `posts/posts.json` too |
+| New post is missing from the site | Run `node tools/posts.js index`, then commit and push everything it changed (`posts/posts.json`, the `post/` folder, `sitemap.xml`, `feed.xml`) |
 | "Already exists" error | A post with the same title was created today. Use a different title |
 | Post shows the wrong type badge | Check the `type:` line is exactly `concept`, `issue`, `feature`, `snippet`, `solution` or `functional` |
 | Changed a title or tag, but the card still shows the old one | Run `node tools/posts.js index` again after editing a header |
@@ -281,3 +281,21 @@ Every post and the home page end with a **Follow along** box. It fills itself fr
 How the email box works: visitors enter their email, the newsletter service stores it, and you send them your new posts from that service. Your site never handles their email addresses.
 
 From then on, run `node tools/posts.js index` after each post as usual. It refreshes `feed.xml` automatically, and RSS readers pick up the new post.
+
+---
+
+## 11. How Google finds your posts
+
+Google can't read pages that only appear after JavaScript runs behind a `#/` link. So every post also gets its own real page.
+
+| What | Where | Made by |
+|------|-------|---------|
+| One page per post | `post/<file-name>/index.html`, for example `https://anilkcs001.github.io/post/2026-12-20-get-post-or-send-httpclient-in-al/` | `node tools/posts.js index` |
+| List of all posts for Google | `sitemap.xml` | `node tools/posts.js index` |
+| Tells Google where the sitemap is | `robots.txt` | Written once, no need to touch |
+
+Good to know:
+- **You don't edit the `post/` folder.** Write in `posts/` as before, and the index command rebuilds the pages.
+- **If you forget the index command**, the "Build post pages" GitHub Action runs it for you a minute after you push, and saves the result. Run `git pull` before your next change so you have its commit.
+- **Links between posts** can stay as `#/post/<file-name>`. The pages turn them into real links.
+- **Old `#/post/...` links** people shared still work.

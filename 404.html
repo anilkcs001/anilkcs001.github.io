@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found</title>
+  <script>
+    // A brand-new post can be live a minute before its page is made.
+    // Send the visitor to the same post in the normal blog view instead.
+    var m = location.pathname.match(/^\/post\/([^\/]+)\/?$/);
+    if (m) location.replace('/#/post/' + m[1]);
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/palettes.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="empty"><h2>Page not found</h2><p><a href="/">← Back to all posts</a></p></div>
+  </main>
+</body>
+</html>

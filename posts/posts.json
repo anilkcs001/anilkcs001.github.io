@@ -1,5 +1,21 @@
 [
   {
+    "slug": "2026-12-20-get-post-or-send-httpclient-in-al",
+    "title": "Get, Post or Send? HttpClient in AL explained with one clean example",
+    "date": "2026-12-20",
+    "type": "concept",
+    "tags": [
+      "AL",
+      "API",
+      "HttpClient",
+      "Integration",
+      "JSON",
+      "Business Central"
+    ],
+    "summary": "My first HttpClient post jumped between Client.Get, Client.Post and Client.Send without saying why, so here is the same topic again with one API, one set of variable names, and every step from reading the API documentation to reading the JSON that comes back.",
+    "readingTime": 18
+  },
+  {
     "slug": "2026-12-18-how-preview-posting-really-works",
     "title": "\"How Preview Posting really works: Business Central posts for real, then throws an error on purpose\"",
     "date": "2026-12-18",

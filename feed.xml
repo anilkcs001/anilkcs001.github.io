@@ -5,6 +5,13 @@
     <link>https://anilkcs001.github.io/</link>
     <description>I write a few posts a week about real Business Central problems I hit, new platform features I try, small AL code bits worth keeping, and complete working solutions you can copy.</description>
     <item>
+      <title>How I finally understood TempBlob, InStream and OutStream, and then rich text and extended data types</title>
+      <link>https://anilkcs001.github.io/post/2026-12-21-tempblob-instream-outstream-and-extended-data-types/</link>
+      <guid isPermaLink="true">https://anilkcs001.github.io/post/2026-12-21-tempblob-instream-outstream-and-extended-data-types/</guid>
+      <pubDate>Mon, 21 Dec 2026 06:00:00 GMT</pubDate>
+      <description>When I started working with TempBlob and streams, I could copy the code but not explain it, so this is the path I took to really understand it, step by step, with the water tank I pictured in my head, and how the same picture helped me with rich text and extended data types on a page.</description>
+    </item>
+    <item>
       <title>Get, Post or Send? HttpClient in AL explained with one clean example</title>
       <link>https://anilkcs001.github.io/post/2026-12-20-get-post-or-send-httpclient-in-al/</link>
       <guid isPermaLink="true">https://anilkcs001.github.io/post/2026-12-20-get-post-or-send-httpclient-in-al/</guid>
@@ -206,13 +213,6 @@
       <guid isPermaLink="true">https://anilkcs001.github.io/post/2026-10-20-encryption-basics-hashing-aes-rsa/</guid>
       <pubDate>Wed, 21 Oct 2026 06:00:00 GMT</pubDate>
       <description>No coding knowledge needed. Locked boxes, fingerprints, padlocks and suitcases explain hashing, AES, RSA, public and private keys, IV and chaining in plain words.</description>
-    </item>
-    <item>
-      <title>SingleInstance vs BindSubscription: run an event subscriber only when you want it</title>
-      <link>https://anilkcs001.github.io/post/2026-10-20-singleinstance-vs-bindsubscription/</link>
-      <guid isPermaLink="true">https://anilkcs001.github.io/post/2026-10-20-singleinstance-vs-bindsubscription/</guid>
-      <pubDate>Tue, 20 Oct 2026 06:00:00 GMT</pubDate>
-      <description>Need a subscriber to run only during your own process, not every time a user works? See why a SingleInstance flag is risky, and how BindSubscription solves it cleanly.</description>
     </item>
   </channel>
 </rss>

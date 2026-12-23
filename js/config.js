@@ -110,7 +110,7 @@ window.SITE = {
     {
       title: 'Business Central Technical Consultant',
       company: 'PwC India, Chennai',
-      period: 'Aug 2023 – Present',
+      period: 'Aug 2023 – Dec 2026',
       bullets: [
         'Delivered end-to-end solutions with clients: requirement gathering, FDD and TDD, solution design, development, testing, deployment and support.',
         'Partnered with client users and stakeholders to turn their business processes into clear solution designs, extending standard BC with events and reusable frameworks.',
@@ -121,7 +121,7 @@ window.SITE = {
       projects: [
         {
           name: 'Finance Integration Project (Logistics)',
-          duration: 'Sep 2026 – Present',
+          duration: 'Sep 2026 – Dec 2026',
           bullets: [
             'Built the inbound integration: an external system sends Customer, Vendor, AP and AR data through OData V4 (single-record and $batch) with OAuth 2.0 into staging tables that are validated and posted. 100 vendors are checked and created in about 7 seconds.',
             'Implemented the posting callback: BC sends POSTED / FAILED with document number, batch and status message; failures go first and a posting is never sent twice.',
@@ -131,7 +131,7 @@ window.SITE = {
         },
         {
           name: 'Food Manufacturing Implementation',
-          duration: 'Current',
+          duration: 'Until Dec 2026',
           bullets: [
             'Developed the fermentation module: a Fermentation Card per lot blocks the lot while it ferments, then converts the unfermented item to the fermented item after a configurable holding period through an Item Reclassification journal, keeping lot, location, quantity and unit of measure.',
             'Built the Item Requisition module: users request new items, route them for approval, and the Item is created automatically on approval. Added Excel import and fixed duplicate numbers for concurrent users.'
@@ -139,7 +139,7 @@ window.SITE = {
         },
         {
           name: 'Education Sector Implementation and Support',
-          duration: 'Jan 2025 – Present',
+          duration: 'Jan 2025 – Dec 2026',
           bullets: [
             'Implemented procurement and budgeting: Purchase Requisitions, Buyer Assignment, CAPEX/OPEX budgeting, and invoice posting that routes capital purchases to Fixed Assets and consumables to expenses.',
             'Built a fully customized approval workflow with Dynamic Email Templates and Power Automate / Teams notifications.',

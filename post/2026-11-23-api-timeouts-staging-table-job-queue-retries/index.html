@@ -9,10 +9,16 @@
   <meta name="description" content="An outside system sends 100 records per $batch call, and in the busy hour the calls start timing out. I&#39;ll explain how I split the work into a fast receive-and-check part and a background posting part, with idempotency, our own status codes, retries that know which errors to retry, and a callback so the other system always knows what happened.">
   <meta name="theme-color" content="#07060d">
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Anil Kumar Paidimukkala">
   <meta property="og:title" content="Don&#39;t post inside the API call: staging table, job queue and retries in Business Central">
   <meta property="og:description" content="An outside system sends 100 records per $batch call, and in the busy hour the calls start timing out. I&#39;ll explain how I split the work into a fast receive-and-check part and a background posting part, with idempotency, our own status codes, retries that know which errors to retry, and a callback so the other system always knows what happened.">
   <meta property="og:image" content="https://anilkcs001.github.io/images/og-banner.jpg">
   <meta property="og:url" content="https://anilkcs001.github.io/post/2026-11-23-api-timeouts-staging-table-job-queue-retries/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Anil Kumar Paidimukkala","alternateName":["Anil Kumar Paidimukkala · Blog","anilkcs001"],"url":"https://anilkcs001.github.io/"}</script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Don&#39;t post inside the API call: staging table, job queue and retries in Business Central">
   <meta name="twitter:description" content="An outside system sends 100 records per $batch call, and in the busy hour the calls start timing out. I&#39;ll explain how I split the work into a fast receive-and-check part and a background posting part, with idempotency, our own status codes, retries that know which errors to retry, and a callback so the other system always knows what happened.">

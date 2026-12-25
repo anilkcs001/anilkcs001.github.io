@@ -1,5 +1,21 @@
 [
   {
+    "slug": "2026-12-25-collect-all-errors-at-once-errorbehavior-collect",
+    "title": "\"Show all errors at once: how I found ErrorBehavior::Collect while fixing an Excel import\"",
+    "date": "2026-12-25",
+    "type": "concept",
+    "tags": [
+      "AL",
+      "Error Handling",
+      "ErrorInfo",
+      "ErrorBehavior",
+      "Excel Import",
+      "Business Central"
+    ],
+    "summary": "My Excel import stopped at the first bad row. Users fixed it, uploaded again, and got the next error. Then I found that AL can collect all the errors and show them together. This is how I used it, the four pieces you need, and the traps I learned on the way.",
+    "readingTime": 7
+  },
+  {
     "slug": "2026-12-21-tempblob-instream-outstream-and-extended-data-types",
     "title": "How I finally understood TempBlob, InStream and OutStream, and then rich text and extended data types",
     "date": "2026-12-21",

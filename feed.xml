@@ -5,6 +5,13 @@
     <link>https://anilkcs001.github.io/</link>
     <description>I write a few posts a week about real Business Central problems I hit, new platform features I try, small AL code bits worth keeping, and complete working solutions you can copy.</description>
     <item>
+      <title>&quot;Show all errors at once: how I found ErrorBehavior::Collect while fixing an Excel import&quot;</title>
+      <link>https://anilkcs001.github.io/post/2026-12-25-collect-all-errors-at-once-errorbehavior-collect/</link>
+      <guid isPermaLink="true">https://anilkcs001.github.io/post/2026-12-25-collect-all-errors-at-once-errorbehavior-collect/</guid>
+      <pubDate>Fri, 25 Dec 2026 06:00:00 GMT</pubDate>
+      <description>My Excel import stopped at the first bad row. Users fixed it, uploaded again, and got the next error. Then I found that AL can collect all the errors and show them together. This is how I used it, the four pieces you need, and the traps I learned on the way.</description>
+    </item>
+    <item>
       <title>How I finally understood TempBlob, InStream and OutStream, and then rich text and extended data types</title>
       <link>https://anilkcs001.github.io/post/2026-12-21-tempblob-instream-outstream-and-extended-data-types/</link>
       <guid isPermaLink="true">https://anilkcs001.github.io/post/2026-12-21-tempblob-instream-outstream-and-extended-data-types/</guid>
@@ -206,13 +213,6 @@
       <guid isPermaLink="true">https://anilkcs001.github.io/post/2026-10-22-merge-pdfs-in-business-central-pure-al/</guid>
       <pubDate>Thu, 22 Oct 2026 06:00:00 GMT</pubDate>
       <description>Upload any number of PDFs on a page and download them as one merged file, using only AL and the report OnPreRendering trigger. It works, but the result starts with one blank page. What I tried, and a request for your ideas.</description>
-    </item>
-    <item>
-      <title>Encryption explained like a story: hashing, AES, RSA, keys, IV and chaining (Part 1)</title>
-      <link>https://anilkcs001.github.io/post/2026-10-20-encryption-basics-hashing-aes-rsa/</link>
-      <guid isPermaLink="true">https://anilkcs001.github.io/post/2026-10-20-encryption-basics-hashing-aes-rsa/</guid>
-      <pubDate>Wed, 21 Oct 2026 06:00:00 GMT</pubDate>
-      <description>No coding knowledge needed. Locked boxes, fingerprints, padlocks and suitcases explain hashing, AES, RSA, public and private keys, IV and chaining in plain words.</description>
     </item>
   </channel>
 </rss>
